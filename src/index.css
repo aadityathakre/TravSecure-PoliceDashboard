@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Police Dashboard Design System - Professional Security Theme */
+
+@layer base {
+  :root {
+    /* Dark security theme optimized for police operations */
+    --background: 216 15% 8%;
+    --foreground: 210 10% 90%;
+
+    --card: 216 15% 10%;
+    --card-foreground: 210 10% 90%;
+
+    --popover: 216 15% 10%;
+    --popover-foreground: 210 10% 90%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 216 15% 15%;
+    --secondary-foreground: 210 10% 90%;
+
+    --muted: 216 15% 15%;
+    --muted-foreground: 210 8% 60%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 216 15% 20%;
+    --input: 216 15% 15%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.5rem;
+
+    /* Police-specific status colors */
+    --status-critical: 0 84% 60%;
+    --status-high: 25 95% 53%;
+    --status-warning: 38 92% 50%;
+    --status-medium: 217 91% 60%;
+    --status-safe: 142 69% 58%;
+    --status-success: 142 69% 58%;
+
+    /* Dashboard specific */
+    --dashboard-accent: 217 91% 60%;
+    --dashboard-success: 142 69% 58%;
+    --dashboard-warning: 38 92% 50%;
+    --dashboard-danger: 0 84% 60%;
+    
+    /* Heatmap colors */
+    --heatmap-low: 142 69% 58%;
+    --heatmap-medium: 45 93% 47%;
+    --heatmap-high: 0 84% 60%;
+
+    /* Sidebar - Dark theme by default */
+    --sidebar-background: 216 15% 6%;
+    --sidebar-foreground: 210 10% 90%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 15% 15%;
+    --sidebar-accent-foreground: 210 10% 90%;
+    --sidebar-border: 216 15% 20%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    /* Sidebar - Dark theme */
+    --sidebar-background: 216 15% 6%;
+    --sidebar-foreground: 210 10% 90%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 216 15% 15%;
+    --sidebar-accent-foreground: 210 10% 90%;
+    --sidebar-border: 216 15% 20%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  /* Light theme */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 217 91% 60%;
+    
+    /* Sidebar - Light theme */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Responsive utilities */
+  .container-responsive {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Mobile-first responsive grid */
+  .grid-responsive {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6;
+  }
+
+  /* Responsive text sizing */
+  .text-responsive-xl {
+    @apply text-lg sm:text-xl lg:text-2xl;
+  }
+
+  .text-responsive-lg {
+    @apply text-base sm:text-lg lg:text-xl;
+  }
+
+  .text-responsive-sm {
+    @apply text-xs sm:text-sm;
+  }
+
+  /* Mobile-optimized spacing */
+  .space-responsive {
+    @apply space-y-4 sm:space-y-6;
+  }
+
+  .p-responsive {
+    @apply p-4 sm:p-6;
+  }
+
+  /* Theme-aware shadows */
+  .shadow-theme {
+    @apply shadow-lg dark:shadow-2xl;
+  }
+
+  /* Responsive sidebar */
+  .sidebar-mobile {
+    @apply fixed inset-y-0 left-0 z-50 w-64 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0;
+  }
+
+  /* Mobile overlay */
+  .mobile-overlay {
+    @apply fixed inset-0 z-40 bg-black/50 lg:hidden;
+  }
+
+  /* Responsive card layouts */
+  .card-responsive {
+    @apply p-4 sm:p-6 rounded-lg border bg-card text-card-foreground shadow-sm;
+  }
+
+  /* Mobile-optimized buttons */
+  .btn-mobile {
+    @apply w-full sm:w-auto;
+  }
+
+  /* Responsive tables */
+  .table-responsive {
+    @apply w-full overflow-x-auto;
+  }
+
+  /* Mobile navigation */
+  .nav-mobile {
+    @apply flex flex-col space-y-1 p-2;
+  }
+
+  /* Desktop navigation */
+  .nav-desktop {
+    @apply hidden lg:flex lg:flex-col lg:space-y-1 lg:p-4;
+  }
+}
